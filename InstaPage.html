@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Instagram</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* --- Reset-ish --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #1b2c34;
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* --- Layout --- */
+    .page {
+      width: 100%;
+      padding: 24px 16px 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .language {
+      font-size: 14px;
+      color: #9ea4ad;
+      margin-bottom: 28px;
+    }
+
+.logo-wrapper {
+  margin-bottom: 36px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.app-logo-img {
+  width: 60px;       /* same width as original CSS logo */
+  height: 60px;      /* same height */
+  object-fit: cover; /* keeps shape clean */
+  user-select: none; /* cannot be selected */
+  -webkit-user-drag: none; /* cannot be dragged (Safari/Chrome) */
+  pointer-events: none; /* behaves like a static logo */
+  border-radius: 26%;  /* optional, matches old rounded-square logo */
+}
+
+
+    /* --- Form --- */
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .input-group {
+      width: 100%;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 12px;
+      border: 1px solid #3e4755;
+      background: #111827;
+      color: #f3f4f6;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    input::placeholder {
+      color: #9ca3af;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      background: #020617;
+    }
+
+    .btn-primary {
+      margin-top: 4px;
+      width: 100%;
+      padding: 14px 0;
+      border-radius: 999px;
+      border: none;
+      background: #1877f2;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      background: #145bcc;
+    }
+
+    /* --- Links / text --- */
+    .forgot {
+      margin: 6px 0 26px;
+      font-size: 14px;
+      color: #c0c5cf;
+      cursor: pointer;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 13px 0;
+      border-radius: 999px;
+      border: 1px solid #4b5b76;
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-outline:active {
+      transform: scale(0.98);
+      background: rgba(148, 163, 184, 0.08);
+      border-color: #64748b;
+    }
+
+    .meta-logo-wrapper {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+  }
+
+.meta-logo-img {
+  width: 60px;    /* same width area as the Meta symbol */
+  height: 30px;   /* same height area */
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+
+    /* --- Popup modal for empty fields --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;              /* hidden by default */
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .modal-box {
+      width: 86%;
+      max-width: 380px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 22px;
+      padding-top: 22px;
+      padding-bottom: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .modal-box p {
+      margin: 0 18px 22px;
+    }
+
+    .modal-ok {
+      width: 100%;
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      background: transparent;
+      padding: 12px 0 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #2563eb;
+      border-radius: 0 0 22px 22px;
+    }
+
+    .modal-ok:focus {
+      outline: none;
+    }
+
+    /* --- Desktop tweaks --- */
+    @media (min-width: 768px) {
+      body {
+      background: #1b2c34;
+      }
+
+      .card {
+        padding: 40px 40px 46px;
+        border-radius: 24px;
+        background: #1b2c34;
+        box-shadow: 0 18px 40px #1b2c34;
+      }
+
+      .language {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="language">English (US)</div>
+
+      <div class="logo-wrapper">
+          <img src="image.png" alt="" class="app-logo-img" draggable="false" />
+      </div>
+
+
+      <!-- form with id for JS -->
+      <form id="login-form" action="/login" method="POST">
+        <div class="input-group">
+          <input
+            type="text"
+            name="username"
+            placeholder="Username, email or mobile number"
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="input-group">
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn-primary">Log in</button>
+      </form>
+
+      <div class="forgot">Forgot password?</div>
+
+      <button type="button" class="btn-outline">
+        Create new account
+      </button>
+
+      <div class="meta-logo-wrapper">
+          <img src="image2.png" class="meta-logo-img" alt="" draggable="false" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup overlay -->
+  <div class="modal-overlay" id="empty-fields-modal">
+    <div class="modal-box">
+      <p>Enter your username, email or mobile number to log in</p>
+      <button class="modal-ok" id="modal-ok-btn">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const modal = document.getElementById("empty-fields-modal");
+    const okBtn = document.getElementById("modal-ok-btn");
+
+    form.addEventListener("submit", function (e) {
+      const username = form.elements["username"].value.trim();
+      const password = form.elements["password"].value.trim();
+
+      // If either field is empty, show popup and stop submit
+      if (!username || !password) {
+        e.preventDefault();
+        modal.style.display = "flex";
+      }
+    });
+
+    okBtn.addEventListener("click", function () {
+      modal.style.display = "none";
+    });
+
+    // Optional: close when tapping outside the box
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
